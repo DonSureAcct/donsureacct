@@ -1,309 +1,1063 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="DONSUREACCT — social media account listings and digital services.">
-  <title>DONSUREACCT | Social Media Marketplace</title>
-  <style>
-    :root {
-      --navy: #101b35;
-      --blue: #2457d6;
-      --gold: #e8b84b;
-      --ink: #182033;
-      --muted: #697386;
-      --paper: #f5f7fb;
-      --white: #ffffff;
-      --line: #e5e9f1;
-      --radius: 18px;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0; font-family: Arial, Helvetica, sans-serif;
-      color: var(--ink); background: var(--paper); line-height: 1.5;
-    }
-    a { color: inherit; text-decoration: none; }
-    .topbar {
-      background: var(--navy); color: #fff; padding: 11px 5%;
-      text-align: center; font-size: 13px; letter-spacing: .2px;
-    }
-    header {
-      background: #fff; border-bottom: 1px solid var(--line);
-      position: sticky; top: 0; z-index: 10;
-    }
-    .nav {
-      max-width: 1150px; margin: auto; padding: 17px 22px;
-      display: flex; align-items: center; justify-content: space-between; gap: 18px;
-    }
-    .brand { font-size: 23px; font-weight: 900; letter-spacing: 1.2px; color: var(--navy); }
-    .brand span { color: var(--blue); }
-    .navlinks { display: flex; gap: 24px; align-items: center; font-size: 14px; font-weight: 700; }
-    .navlinks a:hover { color: var(--blue); }
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center;
-      border: 0; border-radius: 10px; padding: 12px 18px; font-weight: 800;
-      cursor: pointer; background: var(--blue); color: white; transition: .2s;
-    }
-    .btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
-    .btn.gold { background: var(--gold); color: #1d2433; }
-    .btn.outline { background: transparent; color: var(--navy); border: 1px solid #cbd3e2; }
-    .hero {
-      background: radial-gradient(circle at 85% 20%, #3157a7 0, transparent 33%),
-                  linear-gradient(120deg, #101b35, #172d59);
-      color: white; padding: 76px 22px 70px;
-    }
-    .hero-inner { max-width: 1100px; margin: auto; }
-    .eyebrow { color: var(--gold); text-transform: uppercase; letter-spacing: 2px; font-size: 12px; font-weight: 900; }
-    h1 { font-size: clamp(38px, 6vw, 64px); line-height: 1.04; max-width: 720px; margin: 14px 0; }
-    .hero p { color: #d9e2f5; max-width: 600px; font-size: 17px; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
-    .trustline { margin-top: 28px; color: #c5d1e8; font-size: 12px; }
-    .wrap { max-width: 1100px; margin: auto; padding: 54px 22px; }
-    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 24px; }
-    h2 { margin: 0; color: var(--navy); font-size: clamp(25px, 4vw, 34px); }
-    .sub { margin: 7px 0 0; color: var(--muted); }
-    .platforms { display: grid; grid-template-columns: repeat(5, 1fr); gap: 13px; }
-    .platform {
-      background: white; border: 1px solid var(--line); border-radius: 15px;
-      padding: 20px 12px; text-align: center; font-weight: 800;
-      box-shadow: 0 5px 18px #172d5908;
-    }
-    .platform .symbol { font-size: 26px; display: block; margin-bottom: 8px; }
-    .filters { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0; }
-    .filters input, .filters select, .field input, .field select, .field textarea {
-      width: 100%; border: 1px solid #dce2ec; border-radius: 10px;
-      background: white; padding: 12px 13px; font: inherit; color: var(--ink);
-    }
-    .filters input { flex: 1 1 240px; }
-    .filters select { flex: 0 1 190px; }
-    .listing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
-    .listing {
-      background: white; border: 1px solid var(--line); border-radius: var(--radius);
-      overflow: hidden; box-shadow: 0 8px 25px #172d590a;
-    }
-    .listing-top {
-      min-height: 105px; padding: 20px; display: flex; align-items: center;
-      justify-content: space-between; background: #edf2ff;
-    }
-    .platform-name { font-size: 20px; font-weight: 900; color: var(--navy); }
-    .tag { background: white; color: #43516b; border-radius: 30px; padding: 6px 10px; font-size: 11px; font-weight: 800; }
-    .listing-body { padding: 18px; }
-    .listing-body h3 { margin: 0 0 6px; font-size: 18px; }
-    .listing-body p { margin: 0 0 15px; color: var(--muted); font-size: 13px; }
-    .listing-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .price { font-size: 19px; font-weight: 900; color: var(--navy); }
-    .empty { grid-column: 1 / -1; text-align: center; color: var(--muted); padding: 35px; background: white; border-radius: 14px; }
-    .how { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    .step { padding: 22px; background: white; border: 1px solid var(--line); border-radius: 15px; }
-    .step b { display: block; color: var(--blue); font-size: 13px; margin-bottom: 8px; }
-    .step h3 { margin: 0 0 7px; }
-    .step p { margin: 0; color: var(--muted); font-size: 14px; }
-    .notice {
-      background: #fff8e8; border: 1px solid #f1dfb7; color: #59451c;
-      padding: 17px 18px; border-radius: 13px; font-size: 13px; margin-top: 25px;
-    }
-    .contact {
-      background: var(--navy); color: white; border-radius: 22px; padding: 32px;
-      display: flex; align-items: center; justify-content: space-between; gap: 20px;
-    }
-    .contact h2 { color: white; }
-    .contact p { color: #cbd6eb; margin-bottom: 0; }
-    footer { background: #0b1428; color: #aebbd3; padding: 25px 22px; text-align: center; font-size: 12px; }
-    .modal-backdrop {
-      display: none; position: fixed; inset: 0; z-index: 30; background: #071126b8;
-      padding: 20px; overflow-y: auto; align-items: center; justify-content: center;
-    }
-    .modal-backdrop.show { display: flex; }
-    .modal {
-      background: white; width: min(520px, 100%); border-radius: 18px; padding: 24px;
-      max-height: 92vh; overflow-y: auto;
-    }
-    .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 15px; }
-    .modal-head h2 { font-size: 23px; }
-    .close { border: 0; background: #eef1f7; border-radius: 8px; padding: 8px 11px; cursor: pointer; }
-    .field { margin-top: 14px; }
-    .field label { display: block; font-size: 13px; font-weight: 800; margin-bottom: 6px; }
-    .field textarea { min-height: 80px; resize: vertical; }
-    .field small { color: var(--muted); display: block; margin-top: 5px; }
-    .check { display: flex; gap: 9px; align-items: flex-start; font-size: 12px; color: var(--muted); margin: 16px 0; }
-    .check input { margin-top: 3px; }
-    @media (max-width: 760px) {
-      .navlinks a:not(.btn) { display: none; }
-      .platforms { grid-template-columns: repeat(3, 1fr); }
-      .listing-grid { grid-template-columns: repeat(2, 1fr); }
-      .how { grid-template-columns: 1fr; }
-      .contact { align-items: flex-start; flex-direction: column; }
-    }
-    @media (max-width: 480px) {
-      .brand { font-size: 19px; }
-      .platforms { grid-template-columns: repeat(2, 1fr); }
-      .listing-grid { grid-template-columns: 1fr; }
-      .hero { padding-top: 55px; }
-      .section-head { align-items: flex-start; flex-direction: column; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1730">
+<meta name="description" content="DONSUREACCT Premium Digital Marketplace">
+<title>DONSUREACCT | Premium Marketplace</title>
+
+<style>
+:root {
+  --navy:#0b1730;
+  --navy2:#14294c;
+  --navy3:#203b67;
+  --gold:#d8b66a;
+  --white:#ffffff;
+  --bg:#f4f6fa;
+  --text:#19243a;
+  --muted:#77839a;
+  --line:#e6eaf1;
+  --green:#16865b;
+}
+
+* {box-sizing:border-box}
+
+body {
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+
+button,input,select {font:inherit}
+button,a {cursor:pointer}
+a {text-decoration:none;color:inherit}
+
+header {
+  height:68px;
+  background:white;
+  border-bottom:1px solid var(--line);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 25px;
+  position:sticky;
+  top:0;
+  z-index:20;
+}
+
+.brand {
+  font-size:22px;
+  font-weight:900;
+  letter-spacing:1px;
+  color:var(--navy);
+}
+
+.brand span {color:var(--gold)}
+
+.header-right {
+  display:flex;
+  align-items:center;
+  gap:15px;
+  font-size:12px;
+  color:var(--muted);
+}
+
+.status {
+  background:#e7f6ee;
+  color:#16865b;
+  padding:7px 12px;
+  border-radius:20px;
+  font-weight:bold;
+}
+
+.layout {
+  display:flex;
+  min-height:calc(100vh - 68px);
+}
+
+.sidebar {
+  width:245px;
+  background:var(--navy);
+  color:white;
+  padding:25px 14px;
+  flex-shrink:0;
+}
+
+.sidebar-label {
+  color:#91a4c5;
+  font-size:10px;
+  font-weight:bold;
+  letter-spacing:1.5px;
+  padding:15px 12px 8px;
+}
+
+.nav-button {
+  width:100%;
+  border:0;
+  background:transparent;
+  color:#d1dced;
+  text-align:left;
+  padding:13px;
+  border-radius:9px;
+  margin:3px 0;
+  font-size:13px;
+  display:flex;
+  gap:12px;
+  align-items:center;
+}
+
+.nav-button:hover,
+.nav-button.active {
+  background:var(--navy3);
+  color:var(--gold);
+}
+
+.nav-icon {
+  width:22px;
+  font-size:17px;
+  text-align:center;
+}
+
+.main {
+  flex:1;
+  min-width:0;
+  padding:27px;
+}
+
+.page {display:none}
+.page.active {display:block}
+
+.hero {
+  background:
+    radial-gradient(circle at 90% 10%,#35527f,transparent 35%),
+    linear-gradient(120deg,#09152c,#19355f);
+  color:white;
+  padding:40px;
+  border-radius:19px;
+  position:relative;
+  overflow:hidden;
+}
+
+.hero-tag {
+  color:var(--gold);
+  font-size:10px;
+  font-weight:bold;
+  letter-spacing:2px;
+}
+
+.hero h1 {
+  font-size:clamp(30px,4vw,48px);
+  line-height:1.12;
+  margin:15px 0;
+  max-width:620px;
+}
+
+.hero h1 span {color:var(--gold)}
+.hero p {
+  color:#cbd6e9;
+  max-width:570px;
+  font-size:14px;
+  line-height:1.8;
+}
+
+.actions {
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:23px;
+}
+
+.btn {
+  border:0;
+  border-radius:9px;
+  padding:12px 16px;
+  font-size:12px;
+  font-weight:bold;
+  display:inline-flex;
+  justify-content:center;
+  align-items:center;
+  gap:7px;
+}
+
+.btn-gold {
+  background:var(--gold);
+  color:var(--navy);
+}
+
+.btn-white {
+  background:white;
+  color:var(--navy);
+}
+
+.btn-blue {
+  background:var(--navy);
+  color:white;
+}
+
+.section-title {
+  font-size:21px;
+  color:var(--navy);
+  margin:30px 0 16px;
+}
+
+.section-sub {
+  color:var(--muted);
+  font-size:12px;
+  margin-top:-10px;
+  margin-bottom:17px;
+}
+
+.stats {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+  margin-top:23px;
+}
+
+.stat {
+  background:white;
+  border-radius:12px;
+  padding:19px;
+  border-left:4px solid #26b8e4;
+  box-shadow:0 4px 15px #0b173008;
+}
+
+.stat:nth-child(2){border-color:#f29b39}
+.stat:nth-child(3){border-color:#9564e8}
+.stat:nth-child(4){border-color:#19c0c9}
+.stat:nth-child(5){border-color:#e8b522}
+.stat:nth-child(6){border-color:#75828c}
+
+.stat small {
+  color:var(--muted);
+  font-size:12px;
+}
+
+.stat h2 {
+  margin:9px 0 0;
+  color:var(--navy);
+  font-size:23px;
+}
+
+.category-grid {
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:12px;
+}
+
+.category {
+  border:1px solid var(--line);
+  background:white;
+  border-radius:13px;
+  padding:19px 10px;
+  text-align:center;
+  color:var(--navy);
+  font-weight:bold;
+  transition:.2s;
+}
+
+.category:hover {
+  border-color:var(--gold);
+  transform:translateY(-3px);
+}
+
+.category-icon {
+  display:block;
+  font-size:27px;
+  margin-bottom:10px;
+  color:#a27c35;
+}
+
+.category small {
+  display:block;
+  color:var(--muted);
+  font-weight:normal;
+  font-size:10px;
+  margin-top:5px;
+}
+
+.toolbar {
+  display:flex;
+  gap:10px;
+  margin:18px 0;
+}
+
+.toolbar input,
+.toolbar select {
+  border:1px solid var(--line);
+  background:white;
+  padding:13px;
+  border-radius:9px;
+  outline:none;
+}
+
+.toolbar input {flex:1;min-width:0}
+
+.product-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+}
+
+.product {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:13px;
+  overflow:hidden;
+}
+
+.product-art {
+  height:110px;
+  display:grid;
+  place-items:center;
+  background:linear-gradient(140deg,#e7edf8,#f6f2e9);
+  font-size:39px;
+  color:var(--navy);
+}
+
+.product-body {padding:16px}
+
+.product-body h3 {
+  color:var(--navy);
+  font-size:14px;
+  margin:0;
+}
+
+.product-body p {
+  font-size:12px;
+  color:var(--muted);
+  line-height:1.6;
+  min-height:38px;
+}
+
+.product-bottom {
+  border-top:1px solid var(--line);
+  padding-top:12px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+}
+
+.product-bottom strong {
+  font-size:12px;
+  color:var(--navy);
+}
+
+.empty {
+  grid-column:1/-1;
+  padding:35px;
+  background:white;
+  text-align:center;
+  border-radius:12px;
+  color:var(--muted);
+}
+
+.panel {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:22px;
+  margin-bottom:15px;
+}
+
+.panel h3 {color:var(--navy)}
+
+.wallet-card {
+  background:linear-gradient(120deg,var(--navy),#274b7e);
+  color:white;
+  border-radius:15px;
+  padding:27px;
+}
+
+.wallet-card h1 {
+  font-size:32px;
+  color:var(--gold);
+}
+
+.contact {
+  background:var(--navy);
+  color:white;
+  padding:25px;
+  border-radius:14px;
+  margin-top:35px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+}
+
+.contact p {
+  color:#bdcbe1;
+  font-size:12px;
+}
+
+.contact-actions {
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+footer {
+  text-align:center;
+  color:var(--muted);
+  font-size:11px;
+  padding:25px 5px;
+}
+
+.mobile-nav {display:none}
+
+.notice {
+  background:#fff9ed;
+  color:#765e32;
+  border:1px solid #eee0bf;
+  border-radius:10px;
+  padding:13px;
+  margin-top:20px;
+  font-size:11px;
+  line-height:1.7;
+}
+
+@media(max-width:850px) {
+  .sidebar {width:205px}
+  .product-grid {grid-template-columns:repeat(2,1fr)}
+  .category-grid {grid-template-columns:repeat(3,1fr)}
+}
+
+@media(max-width:650px) {
+  header {height:60px;padding:0 15px}
+  .header-right {display:none}
+  .sidebar {display:none}
+  .main {padding:16px 13px 95px}
+  .hero {padding:28px 21px}
+  .hero h1 {font-size:34px}
+  .stats {grid-template-columns:repeat(2,1fr);gap:9px}
+  .stat {padding:13px}
+  .stat h2 {font-size:20px}
+  .category-grid {grid-template-columns:repeat(2,1fr)}
+  .product-grid {grid-template-columns:1fr 1fr;gap:9px}
+  .product-art {height:90px}
+  .product-body {padding:11px}
+  .product-bottom {align-items:flex-start;flex-direction:column}
+  .product-bottom .btn {width:100%}
+  .contact {align-items:flex-start;flex-direction:column}
+  .mobile-nav {
+    display:flex;
+    position:fixed;
+    bottom:0;
+    left:0;
+    right:0;
+    z-index:30;
+    background:white;
+    border-top:1px solid var(--line);
+    justify-content:space-around;
+    padding:9px 3px calc(9px + env(safe-area-inset-bottom));
+  }
+  .mobile-nav button {
+    border:0;
+    background:transparent;
+    color:#65718a;
+    font-size:10px;
+    padding:5px;
+  }
+  .mobile-nav button.active {color:#a17c35}
+  .mobile-nav b {display:block;font-size:18px;margin-bottom:3px}
+}
+
+@media(max-width:370px) {
+  .product-grid {grid-template-columns:1fr}
+}
+</style>
 </head>
+
 <body>
-  <div class="topbar">DONSUREACCT • DIGITAL MARKETPLACE</div>
-  <header>
-    <nav class="nav">
-      <a class="brand" href="#">DONSURE<span>ACCT</span></a>
-      <div class="navlinks">
-        <a href="#platforms">Platforms</a>
-        <a href="#listings">Listings</a>
-        <a href="#how">How it works</a>
-        <a class="btn" href="#listings">Browse listings</a>
-      </div>
-    </nav>
-  </header>
 
-  <main>
-    <section class="hero">
-      <div class="hero-inner">
-        <div class="eyebrow">Your digital marketplace</div>
-        <h1>Find the right social media account.</h1>
-        <p>Explore social media listings and digital services in one simple place. Clear details, direct enquiries and a straightforward experience.</p>
-        <div class="hero-actions">
-          <a class="btn gold" href="#listings">Explore listings</a>
-          <button class="btn outline" style="color:white;border-color:#8292b3" onclick="openModal()">Add a listing</button>
-        </div>
-        <div class="trustline">FACEBOOK · X / TWITTER · INSTAGRAM · TIKTOK · TELEGRAM</div>
-      </div>
-    </section>
+<header>
+  <div class="brand">DONSURE<span>ACCT</span></div>
+  <div class="header-right">
+    <span class="status">● Marketplace</span>
+    <span>Premium Digital Experience</span>
+  </div>
+</header>
 
-    <section class="wrap" id="platforms">
-      <div class="section-head">
-        <div><h2>Browse by platform</h2><p class="sub">Choose the platform you are interested in.</p></div>
-      </div>
-      <div class="platforms">
-        <a class="platform" href="#listings" onclick="choosePlatform('Facebook')"><span class="symbol">f</span>Facebook</a>
-        <a class="platform" href="#listings" onclick="choosePlatform('X / Twitter')"><span class="symbol">𝕏</span>X / Twitter</a>
-        <a class="platform" href="#listings" onclick="choosePlatform('Instagram')"><span class="symbol">◎</span>Instagram</a>
-        <a class="platform" href="#listings" onclick="choosePlatform('TikTok')"><span class="symbol">♪</span>TikTok</a>
-        <a class="platform" href="#listings" onclick="choosePlatform('Telegram')"><span class="symbol">➤</span>Telegram</a>
-      </div>
-    </section>
+<div class="layout">
 
-    <section class="wrap" id="listings" style="padding-top:15px">
-      <div class="section-head">
-        <div><h2>Available listings</h2><p class="sub">A starter catalogue — replace these sample entries with your real listings.</p></div>
-        <button class="btn" onclick="openModal()">+ Add listing</button>
-      </div>
-      <div class="filters">
-        <input id="searchInput" type="search" placeholder="Search listings..." oninput="renderListings()">
-        <select id="platformFilter" onchange="renderListings()">
-          <option value="">All platforms</option>
-          <option>Facebook</option><option>X / Twitter</option><option>Instagram</option><option>TikTok</option><option>Telegram</option>
-        </select>
-      </div>
-      <div class="listing-grid" id="listingGrid"></div>
-      <div class="notice"><strong>Important:</strong> Only list accounts or digital assets that you own and are legally entitled to offer. Check each platform's current terms before advertising a transfer; some platforms prohibit account sales or transfers. Never request or publish passwords, login codes, recovery codes or identity documents.</div>
-    </section>
+<aside class="sidebar">
 
-    <section class="wrap" id="how">
-      <div class="section-head"><div><h2>How it works</h2><p class="sub">A simple process for buyers to enquire about a listing.</p></div></div>
-      <div class="how">
-        <div class="step"><b>01 / DISCOVER</b><h3>Browse listings</h3><p>Choose a platform and review the public details and asking price.</p></div>
-        <div class="step"><b>02 / ENQUIRE</b><h3>Contact the seller</h3><p>Ask questions and confirm the listing details before making any decision.</p></div>
-        <div class="step"><b>03 / VERIFY</b><h3>Check everything</h3><p>Verify ownership, platform rules and any applicable transfer restrictions before proceeding.</p></div>
-      </div>
-    </section>
+  <div class="sidebar-label">MAIN MENU</div>
 
-    <section class="wrap">
-      <div class="contact">
-        <div><h2>Need help with a listing?</h2><p>Contact DONSUREACCT for enquiries and support.</p></div>
-        <!-- EDIT: Replace the WhatsApp number below with your full number, including country code. -->
-        <a class="btn gold" id="whatsappLink" href="https://wa.me/2340000000000" target="_blank" rel="noopener">Contact on WhatsApp</a>
-      </div>
-    </section>
-  </main>
+  <button class="nav-button active" onclick="showPage('dashboard',this)">
+    <span class="nav-icon">▦</span> Dashboard
+  </button>
 
-  <footer>© <span id="year"></span> DONSUREACCT. All rights reserved. <br>Independent marketplace concept; not affiliated with Facebook, X, Instagram, TikTok or Telegram.</footer>
+  <button class="nav-button" onclick="showPage('categories',this)">
+    <span class="nav-icon">▤</span> Categories
+  </button>
 
-  <div class="modal-backdrop" id="listingModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal">
-      <div class="modal-head"><h2 id="modalTitle">Add a listing</h2><button class="close" onclick="closeModal()" aria-label="Close">✕</button></div>
-      <form id="listingForm">
-        <div class="field"><label for="platform">Platform</label>
-          <select id="platform" required><option value="">Select platform</option><option>Facebook</option><option>X / Twitter</option><option>Instagram</option><option>TikTok</option><option>Telegram</option></select>
-        </div>
-        <div class="field"><label for="listingTitle">Listing title</label><input id="listingTitle" required maxlength="60" placeholder="e.g. Instagram creator page"></div>
-        <div class="field"><label for="details">Public details</label><textarea id="details" required maxlength="220" placeholder="Describe the public features. Do not include private login or recovery information."></textarea></div>
-        <div class="field"><label for="price">Asking price (₦)</label><input id="price" type="number" min="0" step="1" required placeholder="e.g. 25000"></div>
-        <div class="field"><label for="contact">Enquiry contact (WhatsApp number)</label><input id="contact" type="tel" placeholder="e.g. 2348012345678"><small>Use country code, without + or spaces.</small></div>
-        <label class="check"><input type="checkbox" id="ownershipCheck" required><span>I confirm I own or am authorised to advertise this item, and have checked the relevant platform rules. I will not share passwords, login codes or recovery details.</span></label>
-        <button class="btn" style="width:100%" type="submit">Publish sample listing</button>
-        <small style="display:block;margin-top:10px;color:#697386">Prototype note: listings added here are saved only in this browser on this device. This is not yet a live multi-user store or payment system.</small>
-      </form>
+  <button class="nav-button" onclick="showPage('products',this)">
+    <span class="nav-icon">▣</span> Products
+  </button>
+
+  <button class="nav-button" onclick="showPage('orders',this)">
+    <span class="nav-icon">🛒</span> Orders
+  </button>
+
+  <div class="sidebar-label">SERVICES</div>
+
+  <button class="nav-button" onclick="showPage('wallet',this)">
+    <span class="nav-icon">▣</span> Wallet
+  </button>
+
+  <button class="nav-button" onclick="showPage('support',this)">
+    <span class="nav-icon">✉</span> Support
+  </button>
+
+  <div class="sidebar-label">DONSUREACCT</div>
+
+  <p style="font-size:11px;color:#9eafcb;padding:10px">
+    Your digital marketplace.
+    Discover more. Connect better.
+  </p>
+
+</aside>
+
+<main class="main">
+
+<!-- DASHBOARD -->
+
+<section class="page active" id="dashboard">
+
+  <div class="hero">
+    <div class="hero-tag">WELCOME TO DONSUREACCT</div>
+
+    <h1>Your Digital World.<br>
+      <span>One Premium Marketplace.</span>
+    </h1>
+
+    <p>
+      Explore our digital marketplace, discover categories
+      and browse available listings through one professional platform.
+    </p>
+
+    <div class="actions">
+      <button class="btn btn-gold" onclick="showPage('products')">
+        Explore Marketplace →
+      </button>
+
+      <a class="btn btn-white"
+      href="https://wa.me/2349120910479?s=t"
+      target="_blank" rel="noopener">
+        Contact Us
+      </a>
     </div>
   </div>
 
-  <script>
-    // EDIT: Replace these sample listings with your own authorised listings.
-    let listings = [
-      { platform: "Facebook", title: "Facebook page listing", details: "Sample listing. Add the page category and other public details here.", price: 25000, contact: "" },
-      { platform: "Instagram", title: "Instagram profile listing", details: "Sample listing. Add public profile details and audience information here.", price: 30000, contact: "" },
-      { platform: "TikTok", title: "TikTok profile listing", details: "Sample listing. Add public profile details here.", price: 35000, contact: "" },
-      { platform: "X / Twitter", title: "X profile listing", details: "Sample listing. Add public profile details here.", price: 20000, contact: "" },
-      { platform: "Telegram", title: "Telegram channel listing", details: "Sample listing. Add public channel details here.", price: 40000, contact: "" }
-    ];
+  <h2 class="section-title">Marketplace Overview</h2>
 
-    const naira = value => "₦" + Number(value).toLocaleString("en-NG");
-    function renderListings() {
-      const query = document.getElementById("searchInput").value.toLowerCase();
-      const platform = document.getElementById("platformFilter").value;
-      const filtered = listings.filter(item =>
-        (!platform || item.platform === platform) &&
-        (item.title + " " + item.details + " " + item.platform).toLowerCase().includes(query)
-      );
-      const grid = document.getElementById("listingGrid");
-      if (!filtered.length) {
-        grid.innerHTML = '<div class="empty">No listings match your search yet.</div>';
-        return;
-      }
-      grid.innerHTML = filtered.map(item => {
-        const message = encodeURIComponent("Hello DONSUREACCT, I am enquiring about: " + item.title);
-        const number = (item.contact || "2340000000000").replace(/\D/g, "");
-        return `<article class="listing">
-          <div class="listing-top"><span class="platform-name">${escapeHTML(item.platform)}</span><span class="tag">LISTING</span></div>
-          <div class="listing-body"><h3>${escapeHTML(item.title)}</h3><p>${escapeHTML(item.details)}</p>
-            <div class="listing-foot"><span class="price">${naira(item.price)}</span>
-            <a class="btn" style="padding:10px 13px;font-size:12px" href="https://wa.me/${number}?text=${message}" target="_blank" rel="noopener">Enquire</a></div>
-          </div></article>`;
-      }).join("");
-    }
-    function escapeHTML(value) {
-      return String(value).replace(/[&<>"']/g, ch => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[ch]));
-    }
-    function choosePlatform(value) {
-      document.getElementById("platformFilter").value = value;
-      renderListings();
-    }
-    function openModal() { document.getElementById("listingModal").classList.add("show"); }
-    function closeModal() { document.getElementById("listingModal").classList.remove("show"); }
-    document.getElementById("listingModal").addEventListener("click", event => {
-      if (event.target.id === "listingModal") closeModal();
-    });
-    document.getElementById("listingForm").addEventListener("submit", event => {
-      event.preventDefault();
-      const contact = document.getElementById("contact").value.trim();
-      listings.unshift({
-        platform: document.getElementById("platform").value,
-        title: document.getElementById("listingTitle").value.trim(),
-        details: document.getElementById("details").value.trim(),
-        price: document.getElementById("price").value,
-        contact
-      });
-      document.getElementById("listingForm").reset();
-      document.getElementById("platformFilter").value = "";
-      document.getElementById("searchInput").value = "";
-      renderListings();
-      closeModal();
-      document.getElementById("listings").scrollIntoView({ behavior: "smooth" });
-    });
-    document.getElementById("year").textContent = new Date().getFullYear();
-    renderListings();
-  </script>
+  <div class="stats">
+
+    <div class="stat">
+      <small>Fund Wallet</small>
+      <h2>₦0.00</h2>
+    </div>
+
+    <div class="stat">
+      <small>Total Spent</small>
+      <h2>₦0.00</h2>
+    </div>
+
+    <div class="stat">
+      <small>Orders</small>
+      <h2>0</h2>
+    </div>
+
+    <div class="stat">
+      <small>Balance</small>
+      <h2>₦0.00</h2>
+    </div>
+
+    <div class="stat">
+      <small>Tickets</small>
+      <h2>0</h2>
+    </div>
+
+    <div class="stat">
+      <small>Referrals</small>
+      <h2>0</h2>
+    </div>
+
+  </div>
+
+  <h2 class="section-title">Explore Categories</h2>
+
+  <div class="category-grid">
+
+    <button class="category" onclick="chooseCategory('Facebook')">
+      <span class="category-icon">f</span>
+      Facebook
+      <small>Explore listings</small>
+    </button>
+
+    <button class="category" onclick="chooseCategory('Instagram')">
+      <span class="category-icon">◎</span>
+      Instagram
+      <small>Explore listings</small>
+    </button>
+
+    <button class="category" onclick="chooseCategory('X / Twitter')">
+      <span class="category-icon">𝕏</span>
+      X / Twitter
+      <small>Explore listings</small>
+    </button>
+
+    <button class="category" onclick="chooseCategory('TikTok')">
+      <span class="category-icon">♪</span>
+      TikTok
+      <small>Explore listings</small>
+    </button>
+
+    <button class="category" onclick="chooseCategory('Telegram')">
+      <span class="category-icon">➤</span>
+      Telegram
+      <small>Explore listings</small>
+    </button>
+
+  </div>
+
+</section>
+
+<!-- CATEGORIES -->
+
+<section class="page" id="categories">
+
+  <h2 class="section-title">Marketplace Categories</h2>
+
+  <p class="section-sub">
+    Select a category to explore its listings.
+  </p>
+
+  <div class="category-grid">
+
+    <button class="category" onclick="chooseCategory('Facebook')">
+      <span class="category-icon">f</span>
+      Facebook
+    </button>
+
+    <button class="category" onclick="chooseCategory('Instagram')">
+      <span class="category-icon">◎</span>
+      Instagram
+    </button>
+
+    <button class="category" onclick="chooseCategory('X / Twitter')">
+      <span class="category-icon">𝕏</span>
+      X / Twitter
+    </button>
+
+    <button class="category" onclick="chooseCategory('TikTok')">
+      <span class="category-icon">♪</span>
+      TikTok
+    </button>
+
+    <button class="category" onclick="chooseCategory('Telegram')">
+      <span class="category-icon">➤</span>
+      Telegram
+    </button>
+
+  </div>
+
+</section>
+
+<!-- PRODUCTS -->
+
+<section class="page" id="products">
+
+  <h2 class="section-title">Digital Marketplace</h2>
+
+  <p class="section-sub">
+    Browse categories and discover available services.
+  </p>
+
+  <div class="toolbar">
+
+    <input
+      type="search"
+      id="search"
+      placeholder="Search marketplace..."
+      oninput="renderProducts()"
+    >
+
+    <select id="filter" onchange="renderProducts()">
+      <option value="All">All Categories</option>
+      <option>Facebook</option>
+      <option>Instagram</option>
+      <option>X / Twitter</option>
+      <option>TikTok</option>
+      <option>Telegram</option>
+    </select>
+
+  </div>
+
+  <div class="product-grid" id="productGrid"></div>
+
+  <div class="notice">
+    <strong>Marketplace notice:</strong>
+    Only advertise services and digital assets you are authorised
+    to provide and that comply with the relevant platform rules.
+    Some social networks prohibit account sales or transfers.
+    Never publish passwords, login codes or recovery information.
+  </div>
+
+</section>
+
+<!-- ORDERS -->
+
+<section class="page" id="orders">
+
+  <h2 class="section-title">Orders Management</h2>
+
+  <div class="panel">
+
+    <div style="text-align:center;padding:25px">
+
+      <div style="font-size:40px">🛍️</div>
+
+      <h3>No orders available</h3>
+
+      <p style="color:#77839a;font-size:13px">
+        Your order history will appear here
+        when order management is connected.
+      </p>
+
+      <button class="btn btn-blue"
+      onclick="showPage('products')">
+        Browse Products
+      </button>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- WALLET -->
+
+<section class="page" id="wallet">
+
+  <h2 class="section-title">My Wallet</h2>
+
+  <div class="wallet-card">
+
+    <small>AVAILABLE BALANCE</small>
+
+    <h1>₦0.00</h1>
+
+    <p style="font-size:12px;color:#d1dced">
+      Wallet funding functionality will be added
+      during the next development stage.
+    </p>
+
+  </div>
+
+  <div class="panel">
+    <h3>Wallet Transactions</h3>
+    <p style="color:#77839a;font-size:13px">
+      No transactions to display.
+    </p>
+  </div>
+
+</section>
+
+<!-- SUPPORT -->
+
+<section class="page" id="support">
+
+  <h2 class="section-title">Customer Support</h2>
+
+  <div class="panel">
+
+    <h3>How can we assist you?</h3>
+
+    <p style="color:#77839a;font-size:13px">
+      Contact DONSUREACCT through our official
+      support channels.
+    </p>
+
+    <div class="actions">
+
+      <a class="btn btn-blue"
+      href="https://wa.me/2349120910479?s=t"
+      target="_blank" rel="noopener">
+        WhatsApp Support
+      </a>
+
+      <a class="btn btn-gold"
+      href="https://t.me/DonSureAcct_WW"
+      target="_blank" rel="noopener">
+        Telegram Support
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- CONTACT -->
+
+<div class="contact">
+
+  <div>
+    <h3>DONSUREACCT SUPPORT</h3>
+
+    <p>
+      Your digital marketplace.
+      We're here to assist you.
+    </p>
+  </div>
+
+  <div class="contact-actions">
+
+    <a class="btn btn-gold"
+    href="https://wa.me/2349120910479?s=t"
+    target="_blank" rel="noopener">
+      WhatsApp
+    </a>
+
+    <a class="btn btn-white"
+    href="https://t.me/DonSureAcct_WW"
+    target="_blank" rel="noopener">
+      Telegram
+    </a>
+
+  </div>
+
+</div>
+
+<footer>
+  © <span id="year"></span> DONSUREACCT.
+  All Rights Reserved.
+  <br><br>
+  Independent digital marketplace.
+  Not affiliated with the social media platforms displayed.
+</footer>
+
+</main>
+</div>
+
+<!-- MOBILE NAVIGATION -->
+
+<nav class="mobile-nav">
+
+  <button class="active"
+  onclick="mobileGo('dashboard',this)">
+    <b>⌂</b>Dashboard
+  </button>
+
+  <button onclick="mobileGo('categories',this)">
+    <b>▦</b>Category
+  </button>
+
+  <button onclick="mobileGo('products',this)">
+    <b>◇</b>Products
+  </button>
+
+  <button onclick="mobileGo('orders',this)">
+    <b>▣</b>Orders
+  </button>
+
+  <button onclick="mobileGo('support',this)">
+    <b>✉</b>Support
+  </button>
+
+</nav>
+
+<script>
+
+// SAMPLE MARKETPLACE CATEGORIES.
+// Replace with actual authorised listings later.
+
+const products = [
+
+{
+  category:"Facebook",
+  name:"Facebook Marketplace",
+  description:"Facebook category and authorised digital services.",
+  symbol:"f",
+  price:"Price on enquiry"
+},
+
+{
+  category:"Instagram",
+  name:"Instagram Marketplace",
+  description:"Instagram category and authorised digital services.",
+  symbol:"◎",
+  price:"Price on enquiry"
+},
+
+{
+  category:"X / Twitter",
+  name:"X / Twitter Marketplace",
+  description:"X category and authorised digital services.",
+  symbol:"𝕏",
+  price:"Price on enquiry"
+},
+
+{
+  category:"TikTok",
+  name:"TikTok Marketplace",
+  description:"TikTok category and authorised digital services.",
+  symbol:"♪",
+  price:"Price on enquiry"
+},
+
+{
+  category:"Telegram",
+  name:"Telegram Marketplace",
+  description:"Telegram category and authorised digital services.",
+  symbol:"➤",
+  price:"Price on enquiry"
+}
+
+];
+
+// PAGE NAVIGATION
+
+function showPage(id,button) {
+
+  document.querySelectorAll(".page").forEach(page=>{
+    page.classList.remove("active");
+  });
+
+  const target=document.getElementById(id);
+
+  if(target) target.classList.add("active");
+
+  document.querySelectorAll(".nav-button").forEach(btn=>{
+    btn.classList.remove("active");
+  });
+
+  if(button) button.classList.add("active");
+
+  window.scrollTo({top:0,behavior:"smooth"});
+
+}
+
+function mobileGo(id,button) {
+
+  showPage(id);
+
+  document.querySelectorAll(".mobile-nav button").forEach(btn=>{
+    btn.classList.remove("active");
+  });
+
+  button.classList.add("active");
+
+}
+
+// CATEGORY FILTER
+
+function chooseCategory(category) {
+
+  showPage("products");
+
+  document.getElementById("filter").value=category;
+
+  document.getElementById("search").value="";
+
+  renderProducts();
+
+}
+
+// PRODUCT SEARCH AND DISPLAY
+
+function renderProducts() {
+
+  const search=document
+    .getElementById("search")
+    .value.toLowerCase();
+
+  const category=document
+    .getElementById("filter")
+    .value;
+
+  const filtered=products.filter(product=>{
+
+    const matchesCategory=
+      category==="All" || product.category===category;
+
+    const matchesSearch=
+      (
+        product.name+" "+
+        product.description+" "+
+        product.category
+      ).toLowerCase().includes(search);
+
+    return matchesCategory && matchesSearch;
+
+  });
+
+  const grid=document.getElementById("productGrid");
+
+  if(filtered.length===0){
+
+    grid.innerHTML=
+      '<div class="empty">No matching products found.</div>';
+
+    return;
+
+  }
+
+  grid.innerHTML=filtered.map(product=>`
+
+    <article class="product">
+
+      <div class="product-art">
+        ${product.symbol}
+      </div>
+
+      <div class="product-body">
+
+        <small style="color:#a17c39;font-weight:bold">
+          ${product.category}
+        </small>
+
+        <h3>${product.name}</h3>
+
+        <p>${product.description}</p>
+
+        <div class="product-bottom">
+
+          <strong>${product.price}</strong>
+
+          <a class="btn btn-blue"
+          href="https://wa.me/2349120910479?s=t"
+          target="_blank" rel="noopener">
+            Enquire
+          </a>
+
+        </div>
+
+      </div>
+
+    </article>
+
+  `).join("");
+
+}
+
+// CURRENT YEAR
+
+document.getElementById("year").textContent=
+  new Date().getFullYear();
+
+// INITIALISE
+
+renderProducts();
+
+</script>
+
 </body>
-  </html>
+</html>
