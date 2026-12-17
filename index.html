@@ -470,6 +470,129 @@ footer {
 @media(max-width:370px) {
   .product-grid {grid-template-columns:1fr}
 }
+  
+/* SECOND PRODUCT / SERVICE PAGE */
+.store-tabs {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin:14px 0 22px;
+}
+.store-tab {
+  padding:14px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:white;
+  font-weight:bold;
+  color:var(--navy);
+}
+.store-tab.active {
+  background:var(--navy);
+  color:white;
+  border-color:var(--navy);
+}
+.store-panel {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:17px;
+  margin-bottom:15px;
+}
+.store-category {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:15px;
+  border:1px solid var(--line);
+  border-radius:11px;
+  margin:10px 0;
+  background:white;
+  cursor:pointer;
+}
+.store-category.active {
+  border-color:var(--gold);
+  background:#fcfaf5;
+}
+.store-category input {
+  accent-color:var(--navy);
+  width:17px;
+  height:17px;
+}
+.store-category strong {font-size:14px}
+.store-category small {
+  display:block;
+  color:var(--muted);
+  margin-top:5px;
+}
+.store-product {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:16px;
+  margin:12px 0;
+}
+.store-product-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+}
+.store-product h3 {
+  font-size:15px;
+  margin:0;
+  color:var(--navy);
+}
+.store-price-row {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin:17px 0;
+}
+.store-price {
+  font-size:21px;
+  font-weight:800;
+  color:#ad8b43;
+}
+.store-per {
+  font-size:11px;
+  color:var(--muted);
+}
+.store-back {
+  border:0;
+  background:none;
+  color:var(--navy);
+  padding:8px 0 16px;
+  font-weight:bold;
+}
+.store-summary {
+  background:#f8f6f0;
+  border:1px solid #eadfc4;
+  border-radius:12px;
+  padding:16px;
+  margin-top:15px;
+}
+.store-total {
+  font-size:25px;
+  font-weight:900;
+  color:#ad8b43;
+}
+.store-quantity {
+  width:100%;
+  padding:13px;
+  border:1px solid var(--line);
+  border-radius:9px;
+  margin-top:8px;
+  background:white;
+}
+.store-coming-soon {
+  background:#fff9ed;
+  border:1px solid #eee0bf;
+  padding:25px;
+  border-radius:12px;
+  text-align:center;
+}
+.store-hidden {display:none!important}
+
 </style>
 </head>
 
@@ -497,15 +620,15 @@ footer {
     <span class="nav-icon">▤</span> Categories
   </button>
 
-  <button class="nav-button" onclick="showPage('products',this)">
-    <span class="nav-icon">▣</span> Products
-  </button>
-
+<button class="nav-button" onclick="showPage('productServices',this)">
+  <span class="nav-icon">▣</span> PRODUCT / SERVICE
+</button>
+  
   <button class="nav-button" onclick="showPage('orders',this)">
     <span class="nav-icon">🛒</span> Orders
   </button>
 
-  <div class="sidebar-label">SERVICES</div>
+  <div class="sidebar-label">OTHER SERVICES</div>
 
   <button class="nav-button" onclick="showPage('wallet',this)">
     <span class="nav-icon">▣</span> Wallet
@@ -518,8 +641,8 @@ footer {
   <div class="sidebar-label">DONSUREACCT</div>
 
   <p style="font-size:11px;color:#9eafcb;padding:10px">
-    Your digital marketplace.
-    Discover more. Connect better.
+    Your digital marketplace for all info and logs.
+    Discover more. explore widely,  Connect better.
   </p>
 
 </aside>
@@ -538,13 +661,13 @@ footer {
     </h1>
 
     <p>
-      Explore our digital marketplace, discover categories
+      Explore our digital buy and sell marketplace, discover categories
       and browse available listings through one professional platform.
     </p>
 
     <div class="actions">
-      <button class="btn btn-gold" onclick="showPage('products')">
-        Explore Marketplace →
+      <button class="btn btn-gold" onclick="showPage('productServices')">
+       Explore Marketplace →
       </button>
 
       <a class="btn btn-white"
@@ -696,6 +819,7 @@ footer {
       <option>X / Twitter</option>
       <option>TikTok</option>
       <option>Telegram</option>
+      <option>WhatsApp</option>
     </select>
 
   </div>
@@ -708,6 +832,104 @@ footer {
     to provide and that comply with the relevant platform rules.
     Some social networks prohibit account sales or transfers.
     Never publish passwords, login codes or recovery information.
+  </div>
+
+</section>
+
+<!-- SECOND PAGE: PRODUCT / SERVICE -->
+<section class="page" id="productServices">
+
+  <h2 class="section-title">Products & Services</h2>
+  <p class="section-sub">Welcome to the DONSUREACCT service marketplace. Select your preferred option.</p>
+
+  <div class="store-tabs">
+    <button class="store-tab active" id="psBuyTab" onclick="psSetMode('BUY')">BUY</button>
+    <button class="store-tab" id="psSellTab" onclick="psSetMode('SELL')">SELL</button>
+  </div>
+
+  <div id="psBuyArea">
+    <div class="store-panel" id="psHome">
+      <h3 class="section-title" style="margin-top:0">Select a Category</h3>
+      <p class="section-sub">Choose a service category to explore available products.</p>
+
+      <div id="psCategoryOptions">
+        <div class="store-category active" onclick="psOpenCategory('profile',this)">
+          <input type="radio" name="psCategory" checked>
+          <div>
+            <strong>Facebook Profile Services</strong>
+            <small>Profile branding and optimization services</small>
+          </div>
+        </div>
+
+        <div class="store-category" onclick="psOpenCategory('page',this)">
+          <input type="radio" name="psCategory">
+          <div>
+            <strong>Facebook Page Services</strong>
+            <small>Page setup, design and management services</small>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="psCatalogue" class="hidden">
+      <button class="store-back" onclick="psGoHome()">← Back to Categories</button>
+      <h2 class="section-title">Available Products and Prices</h2>
+      <p class="section-sub" id="psCategoryLabel"></p>
+      <div id="psProductList"></div>
+    </div>
+
+    <div id="psSelectedPage" class="store-panel hidden">
+      <button class="store-back" onclick="psBackToCatalogue()">← Back to Products</button>
+
+      <h2 class="section-title" style="margin-top:0">Selected Products</h2>
+      <p class="section-sub">Review your selection and quantity below.</p>
+
+      <h3 id="psSelectedName"></h3>
+      <p class="section-sub" id="psSelectedCategory"></p>
+
+      <div class="store-summary">
+        <div class="summary-row">
+          <span>Price per item</span>
+          <strong id="psUnitPrice"></strong>
+        </div>
+
+        <label for="psQuantity" style="font-size:13px;font-weight:bold">
+          Total quantity
+        </label>
+
+        <input id="psQuantity" class="quantity" type="number"
+          min="1" step="1" value="1">
+
+        <div class="summary-row">
+          <span>Total products selected</span>
+          <strong id="psQuantityDisplay">1</strong>
+        </div>
+
+        <div class="summary-row">
+          <strong>Total amount</strong>
+          <span class="total" id="psTotalAmount"></span>
+        </div>
+      </div>
+
+      <button class="btn btn-blue" style="width:100%;margin-top:17px"
+        onclick="psShowCheckout()">
+        VIEW SELECTED PRODUCT
+      </button>
+    </div>
+  </div>
+
+  <div id="psSellArea" class="hidden">
+    <div class="coming-soon">
+      <h2>SELL</h2>
+      <p class="section-sub">This marketplace option is coming soon.</p>
+      <span class="status">COMING SOON</span>
+    </div>
+  </div>
+
+  <div class="notice">
+    <strong>Marketplace notice:</strong>
+    DONSUREACCT offers authorised digital services. Never share passwords,
+    login codes, or account recovery information.
   </div>
 
 </section>
@@ -838,10 +1060,11 @@ footer {
 
 <footer>
   © <span id="year"></span> DONSUREACCT.
-  All Rights Reserved.
+  All Rights Reserved 2027.
   <br><br>
   Independent digital marketplace.
-  Not affiliated with the social media platforms displayed.
+  Not affiliated with the social media platforms displayed but a middle man assiting 
+  the customer and producer of the services been rendered.™ 
 </footer>
 
 </main>
@@ -860,10 +1083,10 @@ footer {
     <b>▦</b>Category
   </button>
 
-  <button onclick="mobileGo('products',this)">
-    <b>◇</b>Products
-  </button>
-
+  <button onclick="mobileGo('productServices',this)">
+  <b>◇</b>Product / Service
+   </button>
+  
   <button onclick="mobileGo('orders',this)">
     <b>▣</b>Orders
   </button>
@@ -1057,7 +1280,309 @@ document.getElementById("year").textContent=
 
 renderProducts();
 
-</script>
+/* ORIGINAL MARKETPLACE INITIALISATION */
+renderProducts();
 
+/* =========================================
+   DONSUREACCT ACTIVE PRODUCT / SERVICE PAGE
+   ========================================= */
+
+const psProducts = {
+  profile: [
+    {name:"Profile Branding Service",price:4000,stock:10},
+    {name:"Profile Optimization",price:5000,stock:8},
+    {name:"Profile Design Service",price:6000,stock:7},
+    {name:"Profile Content Package",price:8000,stock:5},
+    {name:"Profile Setup Assistance",price:3500,stock:12},
+    {name:"Professional Profile Design",price:7000,stock:6},
+    {name:"Profile Consultation",price:4500,stock:9}
+  ],
+
+  page: [
+    {name:"Facebook Page Setup",price:4000,stock:10},
+    {name:"Facebook Page Branding",price:5000,stock:8},
+    {name:"Facebook Page Design",price:6000,stock:7},
+    {name:"Facebook Page Management",price:8000,stock:5},
+    {name:"Facebook Content Package",price:3500,stock:12},
+    {name:"Business Page Setup",price:7000,stock:6},
+    {name:"Facebook Page Optimization",price:4500,stock:9}
+  ]
+};
+
+let psCurrentCategory = "profile";
+let psSelectedProduct = null;
+let psCountdownTimer = null;
+let psRedirectTimer = null;
+let psSeconds = 10;
+
+const psTelegramURL = "https://t.me/DonSureAcct_WW";
+
+function psMoney(value) {
+  return "₦" + Number(value).toLocaleString("en-NG");
+}
+
+/* BUY AND SELL TABS */
+
+function psSetMode(mode) {
+  document.getElementById("psBuyTab").classList.toggle("active",mode==="BUY");
+  document.getElementById("psSellTab").classList.toggle("active",mode==="SELL");
+
+  document.getElementById("psBuyArea").classList.toggle("hidden",mode!=="BUY");
+  document.getElementById("psSellArea").classList.toggle("hidden",mode!=="SELL");
+}
+
+/* OPEN FACEBOOK PROFILE OR PAGE SERVICES */
+
+function psOpenCategory(category,element) {
+  psCurrentCategory=category;
+  psSelectedProduct=null;
+
+  document.querySelectorAll("#psCategoryOptions .store-category")
+    .forEach(item=>{
+      item.classList.remove("active");
+      item.querySelector("input").checked=false;
+    });
+
+  element.classList.add("active");
+  element.querySelector("input").checked=true;
+
+  const label=category==="profile"
+    ? "Facebook Profile Services"
+    : "Facebook Page Services";
+
+  document.getElementById("psCategoryLabel").textContent=
+    label+" · Demo Catalogue";
+
+  document.getElementById("psHome").classList.add("hidden");
+  document.getElementById("psSelectedPage").classList.add("hidden");
+  document.getElementById("psCatalogue").classList.remove("hidden");
+
+  psRenderProducts();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* DISPLAY AVAILABLE PRODUCTS */
+
+function psRenderProducts() {
+  const list=document.getElementById("psProductList");
+  list.innerHTML="";
+
+  psProducts[psCurrentCategory].forEach((product,index)=>{
+    const card=document.createElement("article");
+    card.className="store-product";
+
+    const top=document.createElement("div");
+    top.className="store-product-top";
+
+    const name=document.createElement("h3");
+    name.textContent=product.name;
+
+    const stock=document.createElement("span");
+    stock.className="stock";
+    stock.textContent="In stock: "+product.stock;
+
+    top.append(name,stock);
+
+    const priceRow=document.createElement("div");
+    priceRow.className="store-price-row";
+
+    const price=document.createElement("strong");
+    price.className="store-price";
+    price.textContent=psMoney(product.price);
+
+    const per=document.createElement("span");
+    per.className="store-per";
+    per.textContent="Price per one";
+
+    priceRow.append(price,per);
+
+    const button=document.createElement("button");
+    button.className="btn btn-blue";
+    button.style.width="100%";
+    button.textContent="SELECT";
+    button.disabled=product.stock<1;
+    button.onclick=()=>psSelectProduct(index);
+
+    card.append(top,priceRow,button);
+    list.appendChild(card);
+  });
+}
+
+/* SELECT PRODUCT */
+
+function psSelectProduct(index) {
+  const product=psProducts[psCurrentCategory][index];
+
+  if(!product || product.stock<1) {
+    alert("This product is currently out of stock.");
+    return;
+  }
+
+  psSelectedProduct=product;
+
+  document.getElementById("psSelectedName").textContent=product.name;
+
+  document.getElementById("psSelectedCategory").textContent=
+    psCurrentCategory==="profile"
+      ? "Facebook Profile Services"
+      : "Facebook Page Services";
+
+  document.getElementById("psUnitPrice").textContent=
+    psMoney(product.price);
+
+  const quantity=document.getElementById("psQuantity");
+  quantity.value=1;
+  quantity.min=1;
+  quantity.max=product.stock;
+
+  psUpdateTotal();
+
+  document.getElementById("psCatalogue").classList.add("hidden");
+  document.getElementById("psSelectedPage").classList.remove("hidden");
+
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* QUANTITY AND PRICE CALCULATION */
+
+function psUpdateTotal() {
+  if(!psSelectedProduct) return;
+
+  const input=document.getElementById("psQuantity");
+  let quantity=Math.floor(Number(input.value));
+
+  if(!Number.isFinite(quantity) || quantity<1) quantity=1;
+  if(quantity>psSelectedProduct.stock) {
+    quantity=psSelectedProduct.stock;
+  }
+
+  input.value=quantity;
+
+  document.getElementById("psQuantityDisplay").textContent=quantity;
+
+  document.getElementById("psTotalAmount").textContent=
+    psMoney(psSelectedProduct.price*quantity);
+}
+
+document.getElementById("psQuantity")
+  .addEventListener("input",psUpdateTotal);
+
+/* BACK BUTTONS */
+
+function psGoHome() {
+  psSelectedProduct=null;
+
+  document.getElementById("psCatalogue").classList.add("hidden");
+  document.getElementById("psSelectedPage").classList.add("hidden");
+  document.getElementById("psHome").classList.remove("hidden");
+
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function psBackToCatalogue() {
+  document.getElementById("psSelectedPage").classList.add("hidden");
+  document.getElementById("psCatalogue").classList.remove("hidden");
+
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* SELECTION CONFIRMATION */
+
+function psShowCheckout() {
+  if(!psSelectedProduct) {
+    alert("Please select a product first.");
+    return;
+  }
+
+  const quantity=Number(document.getElementById("psQuantity").value);
+
+  if(!Number.isInteger(quantity) ||
+     quantity<1 ||
+     quantity>psSelectedProduct.stock) {
+    alert("Please enter a valid quantity within available stock.");
+    return;
+  }
+
+  const total=psSelectedProduct.price*quantity;
+
+  const details=
+    psSelectedProduct.name+
+    " · "+quantity+
+    " item(s) · Total: "+psMoney(total);
+
+  let overlay=document.getElementById("psCheckoutOverlay");
+
+  if(!overlay) {
+    overlay=document.createElement("div");
+    overlay.id="psCheckoutOverlay";
+    overlay.className="overlay";
+
+    overlay.innerHTML=`
+      <div class="modal">
+        <h2>Selection Confirmed</h2>
+        <p id="psCheckoutDetails"></p>
+        <div class="notice">
+          Kindly get your details from the admin after payment is confirmed.
+        </div>
+        <p>Connecting you to online support in:</p>
+        <div class="total" id="psCountdown">10</div>
+        <p class="countdown">
+          Please wait while we prepare your support connection.
+        </p>
+        <button class="btn btn-gold" style="width:100%"
+          onclick="psGoToTelegram()">
+          CHAT WITH ONLINE SUPPORT
+        </button>
+        <button class="store-back" onclick="psCloseCheckout()">
+          Cancel
+        </button>
+      </div>
+    `;
+
+    document.body.appendChild(overlay);
+  }
+
+  document.getElementById("psCheckoutDetails").textContent=details;
+  document.getElementById("psCheckoutOverlay").classList.remove("hidden");
+
+  psSeconds=10;
+  document.getElementById("psCountdown").textContent=psSeconds;
+
+  clearInterval(psCountdownTimer);
+  clearTimeout(psRedirectTimer);
+
+  psCountdownTimer=setInterval(()=>{
+    psSeconds--;
+    document.getElementById("psCountdown").textContent=
+      Math.max(psSeconds,0);
+
+    if(psSeconds<=0) {
+      clearInterval(psCountdownTimer);
+    }
+  },1000);
+
+  psRedirectTimer=setTimeout(psGoToTelegram,10000);
+}
+
+/* CANCEL THE COUNTDOWN */
+
+function psCloseCheckout() {
+  clearInterval(psCountdownTimer);
+  clearTimeout(psRedirectTimer);
+
+  const overlay=document.getElementById("psCheckoutOverlay");
+  if(overlay) overlay.classList.add("hidden");
+}
+
+/* TELEGRAM SUPPORT */
+
+function psGoToTelegram() {
+  clearInterval(psCountdownTimer);
+  clearTimeout(psRedirectTimer);
+
+  window.location.href=psTelegramURL;
+}
+</script>
+```
 </body>
 </html>
